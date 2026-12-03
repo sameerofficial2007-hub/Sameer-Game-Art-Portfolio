@@ -1,0 +1,96 @@
+import { text, surface, heading, label } from './helpers.js';
+
+// Shared project-page defaults. Each project can override these using page: {...}.
+export default {
+  enabled: true,
+  back: { ...text('Back to projects', { ...label, fontSize: '0.875rem' }), enabled: true },
+  intro: {
+    enabled: true,
+    minHeight: 'calc(82svh - var(--nav-height))',
+    leftPercent: 30,
+    left: surface({ background: ['#30283b', '#1d1826'], backgroundAngle: 135 }),
+    right: surface({
+      image: { enabled: true, src: '', alt: '', position: 'center', fit: 'cover', opacity: 1 },
+      overlay: { enabled: true, background: ['#151611', '#15161100'], backgroundAngle: 90, opacity: 0.12 },
+    }),
+    separator: { enabled: true, width: '8%', background: ['#1d1826', '#1d182600'], backgroundAngle: 90, opacity: 1 },
+    eyebrow: text('', { ...label, color: '#dfef91' }),
+    title: text('', { ...heading, fontSize: 'clamp(2.5rem, 4vw, 5rem)' }),
+    description: text('', { color: '#c8c1d0' }),
+    metadata: text('', { ...label, fontSize: '0.875rem', color: '#bcb5c8' }),
+  },
+  categoryNav: {
+    enabled: true, // false hides navigation AND category headings; media titles stay independent.
+    alignLeft: true, // true = left; false = center (including subcategory rows).
+    background: ['#251f30'],
+    backgroundAngle: 90,
+    borderColor: '#ffffff25',
+    borderWidth: 1,
+    padding: '0.6rem var(--page-pad)',
+    gap: '0.7rem 2rem',
+    text: text('', { fontSize: '0.95rem', fontWeight: 500 }),
+    activeColor: '#dfef91',
+    submenuBackground: '#2b2d26',
+    submenuText: text('', { fontSize: '0.9rem', color: '#d4d5c9' }),
+    arrow: { enabled: true, size: 15, color: '#dfef91' },
+  },
+  content: {
+    enabled: true,
+    background: ['#17141e', '#211a2a'],
+    backgroundAngle: 145,
+    maxWidth: '1240px',
+    padding: 'clamp(1.25rem, 4vw, 4rem)',
+    gap: '3rem',
+    categoryTitle: text('', { ...heading, fontSize: 'clamp(2rem, 4vw, 3.6rem)' }),
+    subcategoryTitle: text('', { fontSize: '1.55rem', fontWeight: 500 }),
+    mediaTitle: text('', { fontSize: '1.05rem', color: '#c9cbbd' }),
+    caption: text('', { fontSize: '0.9rem', color: '#bcb5c8' }),
+    image: { enabled: true, borderRadius: 4, borderColor: '#ffffff20', borderWidth: 1, fit: 'contain', maxHeight: 'none' },
+    viewer: {
+      enabled: true,
+      height: 'min(70svh, 720px)',
+      minHeight: 330,
+      backgroundColor: '#21241e',
+      borderColor: '#ffffff25',
+      borderWidth: 1,
+      borderRadius: 4,
+      loading: text('Loading Marmoset Viewer…', { color: '#d5dcc8' }),
+      empty: text('Add your Marmoset .mview export to display this model.', { color: '#d5dcc8' }),
+      error: text('Marmoset Viewer could not be loaded. Please check your connection and model URL.', { color: '#ffc39c' }),
+      // Native Marmoset UI is retained. Scene/material/camera settings live in the .mview export.
+      marmoset: {
+        scriptURL: 'https://viewer.marmoset.co/main/marmoset.js',
+        width: 1280, // Used when fullFrame and pagePreset are false.
+        height: 720,
+        autoStart: true,
+        fullFrame: true,
+        pagePreset: false,
+        thumbnailURL: '',
+        transparentBackground: false,
+        noUserInterface: false,
+        hostURL: '',
+        hostImage: '',
+        dataLocale: '', // Blank = official Marmoset UI assets.
+      },
+    },
+    video: {
+      enabled: true,
+      aspectRatio: '16 / 9',
+      borderRadius: 4,
+      borderColor: '#ffffff20',
+      borderWidth: 1,
+      backgroundColor: '#10110f',
+      clickToLoad: true,
+      privacyEnhanced: true,
+      play: text('Play video', { fontSize: '1rem', fontWeight: 500 }),
+      error: text('Add a valid YouTube video link.', { color: '#ffc39c' }),
+      watch: text('Watch on YouTube', { fontSize: '0.9rem' }),
+      button: { enabled: true, backgroundColor: '#dfef91', color: '#191621', borderRadius: 4, borderWidth: 0, padding: '0.8rem 1.3rem' },
+      player: { controls: 1, start: 0, end: null, loop: 0, mute: 0, playsinline: 1, rel: 0, fs: 1, cc_load_policy: 0, hl: 'en' },
+    },
+  },
+  notFound: {
+    title: text('Project not found.', heading),
+    description: text('This project may have moved or is currently unavailable.'),
+  },
+};
